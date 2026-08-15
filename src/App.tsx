@@ -1,6 +1,7 @@
 import HeroSection from './components/HeroSection';
 import MarqueeSection from './components/MarqueeSection';
 import AboutSection from './components/AboutSection';
+import ServicesSection from './components/ServicesSection';
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <HeroSection />
       <MarqueeSection />
       <AboutSection />
+      <ServicesSection />
     </div>
   );
 }
