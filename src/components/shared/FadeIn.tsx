@@ -1,5 +1,5 @@
 import { motion, type Transition } from 'framer-motion';
-import type { CSSProperties, ElementType, ReactNode } from 'react';
+import { useMemo, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
 interface FadeInProps {
   children: ReactNode;
@@ -24,7 +24,7 @@ export default function FadeIn({
   className,
   style,
 }: FadeInProps) {
-  const MotionTag = motion.create(as);
+  const MotionTag = useMemo(() => motion.create(as), [as]);
 
   return (
     <MotionTag
