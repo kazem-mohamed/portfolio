@@ -10,7 +10,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-20"
+      className="relative min-h-[103vh] flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-20"
     >
       <FadeIn
         delay={0.1}
