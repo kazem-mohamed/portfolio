@@ -1,0 +1,7 @@
+function App() {
+  return (
+    <div style={{ overflowX: 'clip', background: '#0C0C0C', minHeight: '100vh' }} />
+  );
+}
+
+export default App;
