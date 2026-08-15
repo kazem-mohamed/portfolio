@@ -1,4 +1,5 @@
 import FadeIn from './shared/FadeIn';
+import { linkedinUrl } from '../data/links';
 
 const scrollTo = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -19,7 +20,7 @@ export default function Navbar() {
       <button onClick={() => scrollTo('projects')} className={linkClass}>
         Projects
       </button>
-      <a href="https://www.linkedin.com/in/kazem-mohamed" target="_blank" rel="noopener noreferrer" className={linkClass}>
+      <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
         Contact
       </a>
     </FadeIn>

@@ -1,6 +1,7 @@
 import FadeIn from './shared/FadeIn';
 import AnimatedText from './shared/AnimatedText';
 import ContactButton from './shared/ContactButton';
+import { linkedinUrl } from '../data/links';
 
 const ASSET_BASE =
   'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/';
@@ -64,7 +65,7 @@ export default function AboutSection() {
             className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]"
             style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
           />
-          <ContactButton href="https://www.linkedin.com/in/kazem-mohamed" />
+          <ContactButton href={linkedinUrl} />
         </div>
       </div>
     </section>

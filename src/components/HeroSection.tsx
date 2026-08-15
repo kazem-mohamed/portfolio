@@ -3,6 +3,7 @@ import FadeIn from './shared/FadeIn';
 import Magnet from './shared/Magnet';
 import ContactButton from './shared/ContactButton';
 import heroPlaceholder from '../assets/hero-placeholder.svg';
+import { linkedinUrl } from '../data/links';
 
 export default function HeroSection() {
   return (
@@ -35,7 +36,7 @@ export default function HeroSection() {
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
-          <ContactButton href="https://www.linkedin.com/in/kazem-mohamed" />
+          <ContactButton href={linkedinUrl} />
         </FadeIn>
       </div>
     </section>
