@@ -35,4 +35,10 @@ export const services: Service[] = [
     description:
       "Translating ideas into interfaces that work everywhere — mobile-first layouts, accessible components, and design that doesn't get in the way of the product.",
   },
+  {
+    number: '06',
+    name: 'Workflow & Collaboration',
+    description:
+      'Working the way real teams do — Git & GitHub for version control, Postman for API testing, and an agile, iterative process from first commit to shipped feature.',
+  },
 ];

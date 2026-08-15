@@ -36,10 +36,10 @@ function ProjectCard({ project, index, totalCards }: { project: Project; index: 
   });
 
   const targetScale = 1 - (totalCards - 1 - index) * 0.06;
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, targetScale]);
+  const scale = useTransform(scrollYProgress, [0, 0.6], [1, targetScale]);
 
   return (
-    <div ref={ref} className="h-[180vh] flex items-start justify-center">
+    <div ref={ref} className="h-[130vh] flex items-start justify-center">
       <motion.div
         style={{ scale, top: `calc(6rem + ${index * 28}px)` }}
         className="sticky w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"

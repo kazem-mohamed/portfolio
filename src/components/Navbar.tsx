@@ -10,7 +10,7 @@ const linkClass =
 
 export default function Navbar() {
   return (
-    <FadeIn as="nav" delay={0} y={-20} className="flex justify-between items-center px-6 md:px-10 pt-6 md:pt-8">
+    <FadeIn as="nav" delay={0} y={-20} className="relative z-30 flex justify-between items-center px-6 md:px-10 pt-6 md:pt-8">
       <button onClick={() => scrollTo('about')} className={linkClass}>
         About
       </button>

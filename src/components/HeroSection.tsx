@@ -10,9 +10,9 @@ export default function HeroSection() {
     <section className="relative h-screen flex flex-col" style={{ overflowX: 'clip' }}>
       <Navbar />
 
-      <div className="overflow-hidden w-full mt-6 sm:mt-4 md:-mt-5">
+      <div className="relative z-0 overflow-hidden w-full mt-8 sm:mt-6 md:mt-4">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[11vw] sm:text-[12vw] md:text-[13vw] lg:text-[14vw]">
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none text-center whitespace-nowrap w-full text-[11vw] sm:text-[12vw] md:text-[13vw] lg:text-[14vw]">
             Hi, i&apos;m kazem
           </h1>
         </FadeIn>
