@@ -1,16 +1,20 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import FadeIn from './shared/FadeIn';
 import LiveProjectButton from './shared/LiveProjectButton';
 import { projects, type Project } from '../data/projects';
 
 export default function ProjectsSection() {
-  const totalCards = projects.length;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
 
   return (
     <section
       id="projects"
-      className="relative z-10 bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 py-20"
+      className="relative z-10 bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-10 pt-20 pb-20"
     >
       <FadeIn>
         <h2
@@ -21,28 +25,41 @@ export default function ProjectsSection() {
         </h2>
       </FadeIn>
 
-      {projects.map((project, index) => (
-        <ProjectCard key={project.number} project={project} index={index} totalCards={totalCards} />
-      ))}
+      <div ref={containerRef} className="relative">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.number}
+            project={project}
+            index={index}
+            total={projects.length}
+            progress={scrollYProgress}
+          />
+        ))}
+      </div>
     </section>
   );
 }
 
-function ProjectCard({ project, index, totalCards }: { project: Project; index: number; totalCards: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'start start'],
-  });
-
-  const targetScale = 1 - (totalCards - 1 - index) * 0.06;
-  const scale = useTransform(scrollYProgress, [0, 0.6], [1, targetScale]);
+function ProjectCard({
+  project,
+  index,
+  total,
+  progress,
+}: {
+  project: Project;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  const targetScale = 1 - (total - 1 - index) * 0.08;
+  const range: [number, number] = [index / total, 1];
+  const scale = useTransform(progress, range, [1, targetScale]);
 
   return (
-    <div ref={ref} className="h-[130vh] flex items-start justify-center">
+    <div className="h-screen sticky top-0 flex items-center justify-center">
       <motion.div
-        style={{ scale, top: `calc(6rem + ${index * 28}px)` }}
-        className="sticky w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
+        style={{ scale, top: `${index * 24}px` }}
+        className="relative w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-4">
