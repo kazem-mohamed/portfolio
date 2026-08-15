@@ -18,7 +18,7 @@ export default function HeroSection() {
         </FadeIn>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 top-[54%] -translate-y-1/2 z-10 w-[240px] sm:w-[300px] md:w-[370px] lg:w-[430px]">
+      <div className="absolute left-1/2 -translate-x-1/2 top-[58%] -translate-y-1/2 z-10 w-[240px] sm:w-[300px] md:w-[370px] lg:w-[430px]">
         <Magnet padding={150} strength={3}>
           <FadeIn delay={0.6} y={30}>
             <img src={heroPlaceholder} alt="Kazem Mohamed" className="w-full h-auto" />
