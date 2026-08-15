@@ -11,21 +11,19 @@ export default function HeroSection() {
 
       <div className="overflow-hidden w-full mt-6 sm:mt-4 md:-mt-5">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[11vw] sm:text-[12vw] md:text-[13vw] lg:text-[14vw]">
             Hi, i&apos;m kazem
           </h1>
         </FadeIn>
       </div>
 
-      <Magnet
-        padding={150}
-        strength={3}
-        className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]"
-      >
-        <FadeIn delay={0.6} y={30}>
-          <img src={heroPlaceholder} alt="Kazem Mohamed" className="w-full h-auto" />
-        </FadeIn>
-      </Magnet>
+      <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]">
+        <Magnet padding={150} strength={3}>
+          <FadeIn delay={0.6} y={30}>
+            <img src={heroPlaceholder} alt="Kazem Mohamed" className="w-full h-auto" />
+          </FadeIn>
+        </Magnet>
+      </div>
 
       <div className="relative z-20 mt-auto flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10">
         <FadeIn delay={0.35} y={20}>

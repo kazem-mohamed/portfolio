@@ -36,10 +36,11 @@ function Character({
   total: number;
   progress: MotionValue<number>;
 }) {
-  const start = index / total;
-  const end = start + 1 / total;
+  const charProgress = index / total;
+  const start = Math.max(0, charProgress - 0.1);
+  const end = Math.min(1, charProgress + 0.05);
   const opacity = useTransform(progress, [start, end], [0.2, 1]);
-  const display = char === ' ' ? ' ' : char;
+  const display = char === ' ' ? ' ' : char;
 
   return (
     <span style={{ position: 'relative', display: 'inline-block' }}>

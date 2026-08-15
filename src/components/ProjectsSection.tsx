@@ -35,14 +35,14 @@ function ProjectCard({ project, index, totalCards }: { project: Project; index: 
     offset: ['start end', 'start start'],
   });
 
-  const targetScale = 1 - (totalCards - 1 - index) * 0.03;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
+  const targetScale = 1 - (totalCards - 1 - index) * 0.06;
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, targetScale]);
 
   return (
-    <div ref={ref} className="h-[85vh] flex items-start justify-center">
+    <div ref={ref} className="h-[180vh] flex items-start justify-center">
       <motion.div
-        style={{ scale, top: `${index * 28}px` }}
-        className="sticky top-24 md:top-32 w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
+        style={{ scale, top: `calc(6rem + ${index * 28}px)` }}
+        className="sticky w-full rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-4">
