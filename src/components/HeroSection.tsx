@@ -7,7 +7,7 @@ import { linkedinUrl } from '../data/links';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[103vh] flex flex-col" style={{ overflowX: 'clip' }}>
+    <section className="relative h-screen sm:h-[103vh] flex flex-col" style={{ overflowX: 'clip' }}>
       <Navbar />
 
       <div className="relative z-0 overflow-hidden w-full mt-8 sm:mt-6 md:mt-4">
@@ -18,7 +18,7 @@ export default function HeroSection() {
         </FadeIn>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 top-[58%] -translate-y-1/2 z-10 w-[240px] sm:w-[300px] md:w-[370px] lg:w-[430px]">
+      <div className="absolute left-1/2 -translate-x-1/2 top-[50%] sm:top-[47%] lg:top-[62%] -translate-y-1/2 z-10 w-[280px] sm:w-[300px] md:w-[460px] lg:w-[430px]">
         <Magnet padding={150} strength={3}>
           <FadeIn delay={0.6} y={30}>
             <img src={heroPlaceholder} alt="Kazem Mohamed" className="w-full h-auto" />
