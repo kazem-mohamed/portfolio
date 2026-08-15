@@ -5,12 +5,12 @@ export interface PriceTier {
 
 export const priceTiers: PriceTier[] = [
   {
-    name: 'Landing Page / Frontend Only',
-    description: 'Quick, focused React or Next.js front-end builds.',
-  },
-  {
     name: 'Full-Stack Web App',
     description: 'A complete product: UI, API, and database, end-to-end.',
+  },
+  {
+    name: 'Landing Page / Frontend Only',
+    description: 'Quick, focused React or Next.js front-end builds.',
   },
   {
     name: 'E-Commerce Platform',
