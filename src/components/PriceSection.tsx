@@ -1,96 +1,114 @@
-import { ArrowUpRight, Code2 } from 'lucide-react';
+import { useRef, type MouseEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
 import FadeIn from './shared/FadeIn';
 import ContactButton from './shared/ContactButton';
-import { priceTiers, upworkUrl } from '../data/price';
+import { priceTiers, upworkUrl, type PriceTier } from '../data/price';
 
 export default function PriceSection() {
-  const [featured, ...rest] = priceTiers;
+  return (
+    <section
+      id="price"
+      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 py-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32"
+    >
+      <FadeIn>
+        <h2
+          className="hero-heading text-center font-black uppercase leading-none tracking-tight"
+          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+        >
+          Price
+        </h2>
+      </FadeIn>
+
+      <FadeIn delay={0.1}>
+        <p
+          className="mx-auto mt-6 max-w-xl text-center font-light leading-relaxed"
+          style={{ color: '#D7E2EA', opacity: 0.55, fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)' }}
+        >
+          No fixed menu — every build gets scoped to what it actually needs, from a focused front end to a full
+          product.
+        </p>
+      </FadeIn>
+
+      <div className="mx-auto mt-14 max-w-5xl sm:mt-20">
+        {priceTiers.map((tier, i) => (
+          <PriceRow key={tier.name} tier={tier} index={i} isFirst={i === 0} />
+        ))}
+      </div>
+
+      <FadeIn delay={0.2}>
+        <div className="mt-16 flex justify-center sm:mt-20">
+          <ContactButton href={upworkUrl} label="Hire Me on Upwork" />
+        </div>
+      </FadeIn>
+    </section>
+  );
+}
+
+const HAIRLINE = '1px solid rgba(215, 226, 234, 0.15)';
+
+function PriceRow({ tier, index, isFirst }: { tier: PriceTier; index: number; isFirst: boolean }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const mouseX = useMotionValue(-600);
+  const mouseY = useMotionValue(-600);
+
+  const glow = useMotionTemplate`radial-gradient(460px circle at ${mouseX}px ${mouseY}px, rgba(182, 0, 168, 0.22), rgba(118, 33, 176, 0.10) 42%, transparent 72%)`;
+
+  const handleMove = (e: MouseEvent<HTMLAnchorElement>) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
+  const handleLeave = () => {
+    mouseX.set(-600);
+    mouseY.set(-600);
+  };
 
   return (
-    <section id="price" style={{ background: '#F4F2EE' }} className="px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32">
-      <div className="max-w-5xl mx-auto">
-        <FadeIn>
-          <h2 className="text-[#0C0C0C] font-black uppercase" style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}>
-            Price
-          </h2>
-          <p
-            className="mt-4 max-w-xl font-light leading-relaxed"
-            style={{ color: '#0C0C0C', opacity: 0.6, fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)' }}
-          >
-            No fixed menu — every build gets scoped to what it actually needs, from a focused front end to a full product.
-          </p>
-        </FadeIn>
+    <FadeIn delay={index * 0.08}>
+      <a
+        ref={ref}
+        href={upworkUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        className="group relative block overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BBCCD7]"
+        style={{ borderTop: isFirst ? HAIRLINE : undefined, borderBottom: HAIRLINE }}
+      >
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          style={{ background: glow }}
+        />
 
-        <FadeIn delay={0.1}>
-          <a
-            href={upworkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-12 sm:mt-16 flex flex-col gap-4 rounded-[28px] p-8 sm:p-10 md:p-12 transition-colors duration-300 hover:bg-[#1a1a1a]"
-            style={{ background: '#0C0C0C' }}
-          >
-            <div className="flex items-center gap-2">
-              <Code2 className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: '#BBCCD7' }} strokeWidth={1.75} />
-              <span className="uppercase tracking-widest text-xs font-medium" style={{ color: '#BBCCD7' }}>
-                Most requested
-              </span>
-            </div>
-            <h3 className="text-white font-medium uppercase" style={{ fontSize: 'clamp(1.5rem, 4vw, 3rem)' }}>
-              {featured.name}
+        <div className="relative flex items-center gap-4 px-2 py-7 transition-transform duration-500 ease-out group-hover:translate-x-2 sm:gap-8 sm:px-5 sm:py-9 md:py-10">
+          <div className="min-w-0 flex-1">
+            <h3
+              className="font-medium uppercase leading-tight text-[#D7E2EA]"
+              style={{ fontSize: 'clamp(1.1rem, 2.6vw, 2rem)' }}
+            >
+              {tier.name}
             </h3>
             <p
-              className="max-w-xl font-light leading-relaxed"
-              style={{ color: '#D7E2EA', opacity: 0.75, fontSize: 'clamp(0.95rem, 1.6vw, 1.25rem)' }}
+              className="mt-1.5 font-light leading-relaxed"
+              style={{ color: '#D7E2EA', opacity: 0.5, fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)' }}
             >
-              {featured.description}
+              {tier.description}
             </p>
-            <span
-              className="mt-2 inline-flex items-center gap-2 font-medium uppercase tracking-widest text-xs sm:text-sm transition-transform duration-300 group-hover:translate-x-1"
-              style={{ color: '#BBCCD7' }}
-            >
-              Get a quote
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
-            </span>
-          </a>
-        </FadeIn>
-
-        <div className="mt-4 sm:mt-6">
-          {rest.map((tier, i) => (
-            <FadeIn key={tier.name} delay={0.18 + i * 0.08}>
-              <a
-                href={upworkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 py-6"
-                style={{ borderBottom: '1px solid rgba(12, 12, 12, 0.12)' }}
-              >
-                <h4
-                  className="sm:w-64 flex-shrink-0 font-medium uppercase"
-                  style={{ color: '#0C0C0C', fontSize: 'clamp(1rem, 1.8vw, 1.35rem)' }}
-                >
-                  {tier.name}
-                </h4>
-                <p
-                  className="flex-1 font-light"
-                  style={{ color: '#0C0C0C', opacity: 0.55, fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)' }}
-                >
-                  {tier.description}
-                </p>
-                <ArrowUpRight
-                  className="w-4 h-4 flex-shrink-0 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-60 group-hover:translate-x-0"
-                  style={{ color: '#0C0C0C' }}
-                />
-              </a>
-            </FadeIn>
-          ))}
-        </div>
-
-        <FadeIn delay={0.1 + rest.length * 0.08 + 0.2}>
-          <div className="flex justify-center mt-16 sm:mt-20">
-            <ContactButton href={upworkUrl} label="Hire Me on Upwork" />
           </div>
-        </FadeIn>
-      </div>
-    </section>
+
+          <span
+            className="flex flex-shrink-0 -translate-x-2 items-center gap-2 text-xs font-medium uppercase tracking-widest opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+            style={{ color: '#BBCCD7' }}
+          >
+            <span className="hidden sm:inline">Get a quote</span>
+            <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+          </span>
+        </div>
+      </a>
+    </FadeIn>
   );
 }
