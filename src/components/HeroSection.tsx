@@ -2,7 +2,7 @@ import Navbar from './Navbar';
 import FadeIn from './shared/FadeIn';
 import Magnet from './shared/Magnet';
 import ContactButton from './shared/ContactButton';
-import heroPlaceholder from '../assets/hero-placeholder.svg';
+import heroPlaceholder from '../assets/hero-portrait.png';
 import { linkedinUrl } from '../data/links';
 
 export default function HeroSection() {
